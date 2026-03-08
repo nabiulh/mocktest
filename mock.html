@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Test Generator - Admin Nabiul Hasan</title>
+    
+    <!-- Tailwind CSS Config for Themes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        theme: {
+                            bg: 'var(--theme-bg)',
+                            card: 'var(--theme-card)',
+                            text: 'var(--theme-text)',
+                            muted: 'var(--theme-muted)',
+                            border: 'var(--theme-border)',
+                            primary: 'var(--theme-primary)',
+                            'primary-hover': 'var(--theme-primary-hover)',
+                            'primary-light': 'var(--theme-primary-light)',
+                            'primary-dark': 'var(--theme-primary-dark)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; transition: background-color 0.3s, color 0.3s; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--theme-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--theme-border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--theme-muted); }
+        .quiz-container { max-height: 100vh; display: flex; flex-direction: column; }
+
+        /* ==================== 10 BEAUTIFUL THEMES ==================== */
+        
+        /* 1. Default (Indigo) */
+        :root, body.theme-default {
+            --theme-bg: #f8fafc; --theme-card: #ffffff; --theme-text: #1f2937; --theme-muted: #6b7280; --theme-border: #e5e7eb;
+            --theme-primary: #4f46e5; --theme-primary-hover: #4338ca; --theme-primary-light: #eef2ff; --theme-primary-dark: #3730a3;
+        }
+        /* 2. Dark Mode (Cyan) */
+        body.theme-dark {
+            --theme-bg: #0f172a; --theme-card: #1e293b; --theme-text: #f8fafc; --theme-muted: #94a3b8; --theme-border: #334155;
+            --theme-primary: #38bdf8; --theme-primary-hover: #0ea5e9; --theme-primary-light: #082f49; --theme-primary-dark: #e0f2fe;
+        }
+        /* 3. Nature (Emerald) */
+        body.theme-nature {
+            --theme-bg: #f0fdf4; --theme-card: #ffffff; --theme-text: #14532d; --theme-muted: #166534; --theme-border: #bbf7d0;
+            --theme-primary: #10b981; --theme-primary-hover: #059669; --theme-primary-light: #d1fae5; --theme-primary-dark: #064e3b;
+        }
+        /* 4. Ocean (Blue) */
+        body.theme-ocean {
+            --theme-bg: #eff6ff; --theme-card: #ffffff; --theme-text: #1e3a8a; --theme-muted: #3b82f6; --theme-border: #bfdbfe;
+            --theme-primary: #2563eb; --theme-primary-hover: #1d4ed8; --theme-primary-light: #dbeafe; --theme-primary-dark: #1e3a8a;
+        }
+        /* 5. Sunset (Orange) */
+        body.theme-sunset {
+            --theme-bg: #fff7ed; --theme-card: #ffffff; --theme-text: #7c2d12; --theme-muted: #c2410c; --theme-border: #ffedd5;
+            --theme-primary: #ea580c; --theme-primary-hover: #c2410c; --theme-primary-light: #ffedd5; --theme-primary-dark: #7c2d12;
+        }
+        /* 6. Rose (Pink) */
+        body.theme-rose {
+            --theme-bg: #fff1f2; --theme-card: #ffffff; --theme-text: #881337; --theme-muted: #e11d48; --theme-border: #ffe4e6;
+            --theme-primary: #e11d48; --theme-primary-hover: #be123c; --theme-primary-light: #ffe4e6; --theme-primary-dark: #881337;
+        }
+        /* 7. Purple Haze (Violet) */
+        body.theme-purple {
+            --theme-bg: #faf5ff; --theme-card: #ffffff; --theme-text: #581c87; --theme-muted: #9333ea; --theme-border: #f3e8ff;
+            --theme-primary: #9333ea; --theme-primary-hover: #7e22ce; --theme-primary-light: #f3e8ff; --theme-primary-dark: #581c87;
+        }
+        /* 8. Coffee (Amber/Brown) */
+        body.theme-coffee {
+            --theme-bg: #fdf8f6; --theme-card: #ffffff; --theme-text: #451a03; --theme-muted: #92400e; --theme-border: #fef3c7;
+            --theme-primary: #b45309; --theme-primary-hover: #92400e; --theme-primary-light: #fef3c7; --theme-primary-dark: #451a03;
+        }
+        /* 9. Midnight (Deep Slate & Purple) */
+        body.theme-midnight {
+            --theme-bg: #171717; --theme-card: #262626; --theme-text: #f5f5f5; --theme-muted: #a3a3a3; --theme-border: #404040;
+            --theme-primary: #8b5cf6; --theme-primary-hover: #7c3aed; --theme-primary-light: #4c1d95; --theme-primary-dark: #ddd6fe;
+        }
+        /* 10. Mint (Teal) */
+        body.theme-mint {
+            --theme-bg: #f0fdfa; --theme-card: #ffffff; --theme-text: #134e4a; --theme-muted: #0f766e; --theme-border: #ccfbf1;
+            --theme-primary: #0d9488; --theme-primary-hover: #0f766e; --theme-primary-light: #ccfbf1; --theme-primary-dark: #134e4a;
+        }
+
+        /* Theme Selector Animation */
+        .theme-btn { transition: transform 0.2s; }
+        .theme-btn:hover { transform: scale(1.1); }
+        .theme-btn.active { outline: 3px solid var(--theme-primary); outline-offset: 2px; }
+    </style>
+</head>
+<body class="theme-default min-h-screen bg-theme-bg font-sans text-theme-text flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-theme-card shadow-sm border-b border-theme-border sticky top-0 z-30 px-4 sm:px-8 py-2.5 flex justify-between items-center shrink-0 transition-colors">
+        <div class="flex items-center">
+            <div class="w-8 h-8 sm:w-10 sm:h-10 bg-theme-primary rounded-xl flex items-center justify-center mr-3 shadow-md">
+                <i data-lucide="check-circle-2" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-black text-theme-text tracking-tight">মক টেস্ট <span class="text-theme-primary">হাব</span></h1>
+        </div>
+        
+        <!-- Menu Button -->
+        <button onclick="openMenu()" class="p-2 rounded-xl hover:bg-theme-bg transition-colors flex items-center text-theme-text font-medium">
+            <span class="hidden sm:inline-block mr-2">মেনু</span>
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </nav>
+
+    <!-- Password Modal -->
+    <div id="password-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden flex items-center justify-center backdrop-blur-sm">
+        <div class="bg-theme-card rounded-2xl p-6 sm:p-8 max-w-sm w-full mx-4 shadow-2xl transform transition-all border border-theme-border">
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="lock" class="w-7 h-7 text-red-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-theme-text">অ্যাডমিন লগইন</h3>
+                <p class="text-sm text-theme-primary font-bold mt-2 bg-theme-primary-light py-1.5 px-2 rounded-lg border border-theme-border">
+                    নাবিউল হাসান এই সাইটের এডমিন, তার নিয়ন্ত্রণেই সবকিছু।
+                </p>
+                <p class="text-xs text-theme-muted mt-2">প্রশ্ন যোগ করতে পাসওয়ার্ড দিন</p>
+            </div>
+            <input type="password" id="admin-password" placeholder="পাসওয়ার্ড দিন" class="w-full px-4 py-3 rounded-xl border-2 border-theme-border focus:border-theme-primary bg-theme-bg text-theme-text transition-all text-center text-lg tracking-widest outline-none mb-2">
+            <p id="password-error" class="text-red-500 text-sm text-center mb-4 hidden font-medium">পাসওয়ার্ড ভুল হয়েছে!</p>
+            <div class="flex space-x-3 mt-4">
+                <button onclick="closePasswordModal()" class="flex-1 py-2.5 bg-theme-bg hover:opacity-80 text-theme-text font-bold rounded-xl transition">বাতিল</button>
+                <button onclick="verifyPassword()" class="flex-1 py-2.5 bg-theme-primary hover:bg-theme-primary-hover text-white font-bold rounded-xl shadow-lg transition">প্রবেশ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="flex-1 flex flex-col w-full">
+        
+        <!-- Welcome Screen (Input State) -->
+        <div id="welcome-section" class="max-w-2xl mx-auto p-4 sm:p-6 text-center mt-10 sm:mt-20">
+            <div class="w-20 h-20 bg-theme-primary-light rounded-full flex items-center justify-center mx-auto mb-5">
+                <i data-lucide="file-text" class="w-10 h-10 text-theme-primary"></i>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-theme-text mb-3">কোনো মক টেস্ট চালু নেই</h2>
+            <p class="text-theme-muted text-base sm:text-lg mb-8 leading-relaxed">
+                উপরে ডানদিকের মেনু <strong class="bg-theme-card px-2 py-1 rounded-md border border-theme-border">(☰)</strong> থেকে আপনার প্রশ্নাবলি পেস্ট করে খুব সহজেই নতুন মক টেস্ট শুরু করুন।
+            </p>
+            <button onclick="openMenu()" class="px-6 py-3 bg-theme-primary text-white rounded-xl font-bold hover:bg-theme-primary-hover transition shadow-lg flex items-center mx-auto">
+                <i data-lucide="file-text" class="w-5 h-5 mr-2"></i> প্রশ্ন যোগ করুন
+            </button>
+        </div>
+
+        <!-- Test Section -->
+        <div id="test-section" class="hidden flex-1 w-full"></div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="hidden w-full pb-10"></div>
+
+    </div>
+
+    <!-- Sliding Drawer for Input, History & Themes -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-black bg-opacity-40 z-40 hidden transition-opacity backdrop-blur-sm" onclick="closeDrawer()"></div>
+    <div id="drawer-panel" class="fixed top-0 right-0 h-full w-full sm:w-[450px] bg-theme-card shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-theme-border">
+        <div class="p-4 sm:p-5 border-b border-theme-border flex justify-between items-center bg-theme-bg shrink-0">
+            <h2 class="text-xl font-bold text-theme-primary flex items-center">
+                <i data-lucide="settings" class="w-5 h-5 mr-2"></i> অ্যাডমিন প্যানে
+            </h2>
+            <button onclick="closeDrawer()" class="p-2 text-theme-muted hover:text-red-500 rounded-full transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div class="p-4 sm:p-6 flex-1 overflow-y-auto space-y-6">
+            
+            <!-- THEMES SECTION -->
+            <div class="bg-theme-bg p-4 rounded-xl border border-theme-border">
+                <h3 class="text-sm font-bold text-theme-text mb-3 flex items-center">
+                    <i data-lucide="palette" class="w-4 h-4 mr-2 text-theme-primary"></i> আকর্ষণীয় থিমস
+                </h3>
+                <div class="flex flex-wrap gap-3" id="theme-buttons">
+                    <!-- Themes will be generated by JS -->
+                </div>
+            </div>
+
+            <!-- HISTORY SECTION -->
+            <div class="bg-theme-bg p-4 rounded-xl border border-theme-border">
+                <h3 class="text-sm font-bold text-theme-text mb-3 flex items-center">
+                    <i data-lucide="history" class="w-4 h-4 mr-2 text-theme-primary"></i> পূর্বের মক টেস্ট (হিস্টরি)
+                </h3>
+                <div id="history-container" class="space-y-2">
+                    <p class="text-xs text-theme-muted italic">এখনো কোনো হিস্টরি নেই।</p>
+                </div>
+            </div>
+
+            <!-- INPUT SECTION -->
+            <div>
+                <h3 class="text-sm font-bold text-theme-text mb-3 flex items-center">
+                    <i data-lucide="file-text" class="w-4 h-4 mr-2 text-theme-primary"></i> নতুন প্রশ্ন ইনপুট করুন
+                </h3>
+                <div class="bg-theme-primary-light p-3.5 rounded-xl mb-4 text-sm text-theme-primary-dark border border-theme-border shadow-inner">
+                    <strong class="block mb-1">উদাহরণ ফরম্যাট:</strong>
+                    ১. পশ্চিমবঙ্গের রাজধানী কী?<br/>
+                    ক) দার্জিলিং<br/>
+                    খ) কলকাতা ✓<br/>
+                    গ) শিলিগুড়ি<br/>
+                    ঘ) দুর্গাপুর<br/>
+                    <div class="mt-2 text-xs opacity-80 border-t border-theme-primary pt-1.5">
+                        <em>(প্রতিটি প্রশ্নের মাঝে একটি ফাঁকা লাইন রাখবেন)</em>
+                    </div>
+                </div>
+
+                <textarea id="questions-input" class="w-full h-64 p-3 border-2 border-theme-border rounded-xl focus:border-theme-primary bg-theme-card text-theme-text font-mono text-sm transition-all" placeholder="এখানে প্রশ্ন পেস্ট করুন..."></textarea>
+
+                <div id="input-error" class="hidden mt-4 p-3 bg-red-50 text-red-700 rounded-xl flex items-start border border-red-100">
+                    <i data-lucide="x-circle" class="w-5 h-5 mr-2 shrink-0 mt-0.5"></i>
+                    <span id="input-error-text" class="text-sm font-medium"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-theme-border bg-theme-card shrink-0">
+            <button onclick="handleParseQuestions()" class="w-full py-3.5 bg-theme-primary hover:bg-theme-primary-hover text-white font-bold rounded-xl shadow-lg transition-all duration-200 flex justify-center items-center text-lg">
+                মক টেস্ট শুরু করুন <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // পাবলিক প্রশ্ন সেট করার জায়গা (সবার জন্য)
+        // ==========================================
+        const PRELOADED_QUESTIONS_TEXT = ``; 
+        // ==========================================
+
+        // State Variables
+        let appState = 'input'; 
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; 
+
+        const ADMIN_PASSWORD = '9734';
+
+        // Themes Configuration
+        const themes = [
+            { id: 'theme-default', color: '#4f46e5', name: 'ডিফল্ট' },
+            { id: 'theme-dark', color: '#1e293b', name: 'ডার্ক' },
+            { id: 'theme-nature', color: '#10b981', name: 'প্রকৃতি' },
+            { id: 'theme-ocean', color: '#2563eb', name: 'সমুদ্র' },
+            { id: 'theme-sunset', color: '#ea580c', name: 'সূর্যাস্ত' },
+            { id: 'theme-rose', color: '#e11d48', name: 'গোলাপী' },
+            { id: 'theme-purple', color: '#9333ea', name: 'বেগুনি' },
+            { id: 'theme-coffee', color: '#b45309', name: 'কফি' },
+            { id: 'theme-midnight', color: '#171717', name: 'রাত্রি' },
+            { id: 'theme-mint', color: '#0d9488', name: 'মিন্ট' }
+        ];
+
+        window.onload = function() {
+            lucide.createIcons();
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('mockTestTheme') || 'theme-default';
+            applyTheme(savedTheme);
+            renderThemeButtons(savedTheme);
+
+            // Load History UI
+            renderHistoryUI();
+
+            if (PRELOADED_QUESTIONS_TEXT && PRELOADED_QUESTIONS_TEXT.trim() !== "") {
+                document.getElementById('questions-input').value = PRELOADED_QUESTIONS_TEXT;
+                handleParseQuestions(true); 
+            }
+        };
+
+        // Theme Logic
+        function renderThemeButtons(activeTheme) {
+            const container = document.getElementById('theme-buttons');
+            let html = '';
+            themes.forEach(theme => {
+                const isActive = theme.id === activeTheme ? 'active' : '';
+                html += `
+                    <button onclick="applyTheme('${theme.id}')" class="theme-btn w-8 h-8 rounded-full shadow-md ${isActive}" style="background-color: ${theme.color};" title="${theme.name}"></button>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function applyTheme(themeId) {
+            document.body.className = `${themeId} min-h-screen bg-theme-bg font-sans text-theme-text flex flex-col transition-colors duration-300`;
+            localStorage.setItem('mockTestTheme', themeId);
+            renderThemeButtons(themeId);
+        }
+
+        // History Logic (Save last 3)
+        function saveHistory(text) {
+            let history = JSON.parse(localStorage.getItem('mockTestHistory') || '[]');
+            // Prevent exact duplicates at the top
+            if(history[0] !== text) {
+                history.unshift(text);
+                if(history.length > 3) history.pop(); // Keep only last 3
+                localStorage.setItem('mockTestHistory', JSON.stringify(history));
+            }
+            renderHistoryUI();
+        }
+
+        function renderHistoryUI() {
+            let history = JSON.parse(localStorage.getItem('mockTestHistory') || '[]');
+            const container = document.getElementById('history-container');
+            
+            if(history.length === 0) {
+                container.innerHTML = '<p class="text-xs text-theme-muted italic">এখনো কোনো হিস্টরি নেই।</p>';
+                return;
+            }
+
+            let html = '';
+            history.forEach((histText, index) => {
+                const snippet = histText.split('\n')[0].substring(0, 40) + '...';
+                html += `
+                    <div onclick="loadHistory(${index})" class="p-3 bg-theme-card border border-theme-border rounded-lg cursor-pointer hover:border-theme-primary transition-all flex items-center group">
+                        <div class="w-6 h-6 rounded-full bg-theme-primary-light text-theme-primary flex items-center justify-center mr-3 text-xs font-bold shrink-0">
+                            ${index + 1}
+                        </div>
+                        <span class="text-sm text-theme-text group-hover:text-theme-primary font-medium truncate">${snippet}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function loadHistory(index) {
+            let history = JSON.parse(localStorage.getItem('mockTestHistory') || '[]');
+            if(history[index]) {
+                document.getElementById('questions-input').value = history[index];
+                handleParseQuestions(); 
+            }
+        }
+
+        // Admin Security Logic
+        function openMenu() {
+            document.getElementById('password-modal').classList.remove('hidden');
+            document.getElementById('admin-password').value = '';
+            document.getElementById('password-error').classList.add('hidden');
+            document.getElementById('admin-password').focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+        }
+
+        function verifyPassword() {
+            const pwd = document.getElementById('admin-password').value;
+            if (pwd === ADMIN_PASSWORD) {
+                closePasswordModal();
+                openDrawer();
+            } else {
+                document.getElementById('password-error').classList.remove('hidden');
+            }
+        }
+
+        document.getElementById('admin-password').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') verifyPassword();
+        });
+
+        // Drawer Logic
+        function openDrawer() {
+            document.getElementById('drawer-overlay').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('drawer-panel').classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeDrawer() {
+            document.getElementById('drawer-panel').classList.add('translate-x-full');
+            setTimeout(() => {
+                document.getElementById('drawer-overlay').classList.add('hidden');
+            }, 300);
+        }
+
+        function showError(msg) {
+            const errorDiv = document.getElementById('input-error');
+            const errorText = document.getElementById('input-error-text');
+            errorText.innerText = msg;
+            errorDiv.classList.remove('hidden');
+        }
+
+        function hideError() {
+            document.getElementById('input-error').classList.add('hidden');
+        }
+
+        // Parsing Logic
+        function handleParseQuestions(isAutoStart = false) {
+            hideError();
+            const inputText = document.getElementById('questions-input').value;
+            
+            if (!inputText.trim()) {
+                if(!isAutoStart) showError('অনুগ্রহ করে প্রশ্নগুলো পেস্ট করুন।');
+                return;
+            }
+
+            const blocks = inputText.trim().split(/\n\s*\n/);
+            const parsedQuestions = [];
+            const validMarkers = ['✓', '✔', '*', '(ans)', '(ঠিক)'];
+
+            for (let i = 0; i < blocks.length; i++) {
+                const lines = blocks[i].split('\n').map(l => l.trim()).filter(l => l !== '');
+                
+                if (lines.length >= 5) {
+                    const questionText = lines[0];
+                    const options = [];
+                    let answerIndex = -1;
+
+                    for (let j = 1; j <= 4; j++) {
+                        let optText = lines[j];
+                        if (!optText) continue;
+
+                        let isCorrect = false;
+                        for (let marker of validMarkers) {
+                            if (optText.includes(marker)) {
+                                isCorrect = true;
+                                optText = optText.replace(marker, '').trim();
+                                break;
+                            }
+                        }
+
+                        options.push(optText);
+                        if (isCorrect) answerIndex = j - 1;
+                    }
+
+                    if (answerIndex === -1) {
+                        if(!isAutoStart) showError(`সতর্কতা: ${i + 1} নম্বর প্রশ্নে কোনো সঠিক উত্তর (✓) দেওয়া হয়নি।`);
+                        return;
+                    }
+
+                    parsedQuestions.push({
+                        question: questionText,
+                        options: options,
+                        correctAnswerIndex: answerIndex
+                    });
+                } else {
+                    if(!isAutoStart) showError(`সতর্কতা: ${i + 1} নম্বর ব্লকে প্রশ্ন এবং ৪টি অপশন সঠিকভাবে নেই।`);
+                    return;
+                }
+            }
+
+            if (parsedQuestions.length === 0) {
+                if(!isAutoStart) showError('কোনো সঠিক প্রশ্ন পাওয়া যায়নি। ফরম্যাট চেক করুন।');
+                return;
+            }
+
+            questions = parsedQuestions;
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            
+            if(!isAutoStart) {
+                saveHistory(inputText); // Save to history
+                closeDrawer();
+            }
+            setAppState('test');
+        }
+
+        // App State Manager
+        function setAppState(state) {
+            appState = state;
+            document.getElementById('welcome-section').classList.add('hidden');
+            document.getElementById('test-section').classList.add('hidden');
+            document.getElementById('result-section').classList.add('hidden');
+
+            if (state === 'input') {
+                document.getElementById('welcome-section').classList.remove('hidden');
+            } else if (state === 'test') {
+                document.getElementById('test-section').classList.remove('hidden');
+                renderTestSection();
+            } else if (state === 'result') {
+                document.getElementById('result-section').classList.remove('hidden');
+                renderResultSection();
+            }
+        }
+
+        // Test Section Rendering
+        function renderTestSection() {
+            const question = questions[currentQuestionIndex];
+            const isLastQuestion = currentQuestionIndex === questions.length - 1;
+            const userAnswerIdx = userAnswers[currentQuestionIndex];
+            const isAnswered = userAnswerIdx !== undefined;
+            
+            let currentCorrect = 0;
+            let currentIncorrect = 0;
+            questions.forEach((q, index) => {
+                const uAns = userAnswers[index];
+                if (uAns !== undefined) {
+                    if (uAns === q.correctAnswerIndex) currentCorrect++;
+                    else currentIncorrect++;
+                }
+            });
+
+            let dotsHtml = '';
+            for(let idx = 0; idx < questions.length; idx++) {
+                let dotClass = 'bg-theme-border';
+                const uAns = userAnswers[idx];
+                
+                if (uAns !== undefined) {
+                    if (uAns === questions[idx].correctAnswerIndex) dotClass = 'bg-green-500 shadow-sm';
+                    else dotClass = 'bg-red-500 shadow-sm';
+                } else if (currentQuestionIndex === idx) {
+                    dotClass = 'bg-theme-primary ring-4 ring-theme-primary-light scale-125';
+                }
+                dotsHtml += `<div class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 ${dotClass}"></div>`;
+            }
+
+            let optionsHtml = '';
+            question.options.forEach((opt, idx) => {
+                let containerClass = 'border-theme-border hover:border-theme-primary-light hover:bg-theme-bg text-theme-text';
+                let circleClass = 'border-theme-muted group-hover:border-theme-primary-light';
+                let innerCircle = '';
+                let cursorClass = 'cursor-pointer';
+                let clickAttr = `onclick="handleOptionSelect(${idx})"`;
+                let rightIconHtml = '';
+
+                if (isAnswered) {
+                    cursorClass = 'cursor-default';
+                    clickAttr = ''; 
+                    
+                    if (idx === question.correctAnswerIndex) {
+                        containerClass = 'border-green-500 bg-green-50 text-green-800 shadow-sm font-semibold';
+                        circleClass = 'border-green-500 bg-white';
+                        innerCircle = '<div class="w-2.5 h-2.5 bg-green-500 rounded-full"></div>';
+                        rightIconHtml = '<i data-lucide="check-circle-2" class="w-5 h-5 sm:w-6 sm:h-6 text-green-500 ml-auto shrink-0"></i>';
+                    } else if (idx === userAnswerIdx) {
+                        containerClass = 'border-red-500 bg-red-50 text-red-800 shadow-sm font-semibold';
+                        circleClass = 'border-red-500 bg-white';
+                        innerCircle = '<div class="w-2.5 h-2.5 bg-red-500 rounded-full"></div>';
+                        rightIconHtml = '<i data-lucide="x-circle" class="w-5 h-5 sm:w-6 sm:h-6 text-red-500 ml-auto shrink-0"></i>';
+                    } else {
+                        containerClass = 'border-theme-border bg-theme-bg text-theme-muted opacity-60';
+                        circleClass = 'border-theme-border';
+                    }
+                }
+
+                optionsHtml += `
+                    <div ${clickAttr} class="p-2.5 sm:p-3.5 rounded-xl border-2 ${cursorClass} transition-all duration-200 flex items-center group ${containerClass}">
+                        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 mr-3 flex items-center justify-center shrink-0 transition-colors ${circleClass}">
+                            ${innerCircle}
+                        </div>
+                        <span class="text-base sm:text-lg">${opt}</span>
+                        ${rightIconHtml}
+                    </div>
+                `;
+            });
+
+            const prevBtnClass = currentQuestionIndex === 0 
+                ? 'bg-theme-bg text-theme-muted cursor-not-allowed opacity-50' 
+                : 'bg-theme-card text-theme-primary shadow-md hover:shadow-lg border border-theme-border';
+
+            const nextBtnHtml = isLastQuestion 
+                ? `<button onclick="handleSubmit()" class="px-6 py-2.5 sm:py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl flex items-center font-bold shadow-md hover:shadow-lg transition-all">
+                    <i data-lucide="check" class="w-4 h-4 sm:w-5 sm:h-5 mr-1.5"></i> জমা দিন
+                   </button>`
+                : `<button onclick="handleNext()" class="px-6 py-2.5 sm:py-3 bg-theme-primary hover:bg-theme-primary-hover text-white rounded-xl flex items-center font-semibold shadow-md hover:shadow-lg transition-all">
+                    পরবর্তী <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5 ml-1.5"></i>
+                   </button>`;
+
+            const html = `
+                <div class="w-full max-w-3xl mx-auto px-3 sm:px-6 py-2 sm:py-4 flex flex-col h-full justify-start">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 sm:mb-4 gap-2">
+                        <div class="flex space-x-2 shrink-0">
+                            <div class="flex items-center px-3 py-1.5 bg-green-50 border border-green-200 rounded-lg text-green-700 font-bold shadow-sm text-sm">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 mr-1.5"></i> ঠিক: ${currentCorrect}
+                            </div>
+                            <div class="flex items-center px-3 py-1.5 bg-red-50 border border-red-200 rounded-lg text-red-700 font-bold shadow-sm text-sm">
+                                <i data-lucide="x-circle" class="w-4 h-4 mr-1.5"></i> ভুল: ${currentIncorrect}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center bg-theme-card px-3 py-2 rounded-xl shadow-sm border border-theme-border w-full sm:w-auto overflow-hidden">
+                            <span class="text-theme-primary font-semibold text-sm sm:text-base whitespace-nowrap mr-3">
+                                প্রশ্ন ${currentQuestionIndex + 1}/${questions.length}
+                            </span>
+                            <div class="flex flex-wrap justify-end gap-1 overflow-hidden">
+                                ${dotsHtml}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-theme-card rounded-2xl shadow-md p-4 sm:p-6 mb-4 border border-theme-border flex-1">
+                        <h2 class="text-lg sm:text-xl font-bold text-theme-text mb-4 sm:mb-6 leading-snug">
+                            ${currentQuestionIndex + 1}. ${question.question}
+                        </h2>
+                        <div class="space-y-2.5 sm:space-y-3">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-1 shrink-0">
+                        <button onclick="handlePrev()" ${currentQuestionIndex === 0 ? 'disabled' : ''} class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl flex items-center font-semibold transition-all ${prevBtnClass} text-sm sm:text-base">
+                            <i data-lucide="arrow-left" class="w-4 h-4 sm:w-5 sm:h-5 mr-1.5"></i> পূর্ববর্তী
+                        </button>
+                        ${nextBtnHtml}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('test-section').innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function handleOptionSelect(idx) {
+            if (userAnswers[currentQuestionIndex] === undefined) {
+                userAnswers[currentQuestionIndex] = idx;
+                renderTestSection(); 
+            }
+        }
+
+        function handleNext() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderTestSection();
+            }
+        }
+
+        function handlePrev() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderTestSection();
+            }
+        }
+
+        function handleSubmit() {
+            if (window.confirm('আপনি কি নিশ্চিত যে আপনি টেস্টটি জমা দিতে চান?')) {
+                setAppState('result');
+            }
+        }
+
+        function calculateScore() {
+            let correct = 0, incorrect = 0, unanswered = 0;
+            questions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                if (userAnswer === undefined) unanswered++;
+                else if (userAnswer === q.correctAnswerIndex) correct++;
+                else incorrect++;
+            });
+            const totalScore = correct - incorrect;
+            return { correct, incorrect, unanswered, totalScore };
+        }
+
+        // Result Section Rendering
+        function renderResultSection() {
+            const { correct, incorrect, unanswered, totalScore } = calculateScore();
+            const totalQuestions = questions.length;
+            const percentage = (correct / totalQuestions) * 100;
+
+            // =====================================
+            // লজিক্যাল ফিডব্যাক এবং কংগ্রাচুলেশন্স সিস্টেম
+            // =====================================
+            let feedbackTitle = '';
+            let feedbackDesc = '';
+            let feedbackStyle = '';
+            let feedbackIcon = '';
+
+            if (percentage >= 80) {
+                feedbackTitle = '🎉 অভিনন্দন! দুর্দান্ত পারফরম্যান্স!';
+                feedbackDesc = 'আপনার প্রস্তুতি চমৎকার। এভাবেই চালিয়ে যান, সফলতায় কোনো বাধা থাকবে না। আপনার ইম্প্রুভমেন্টের গ্রাফ খুব ভালো।';
+                feedbackStyle = 'bg-green-50 border-green-200 text-green-800';
+                feedbackIcon = 'trophy';
+            } else if (percentage >= 50) {
+                feedbackTitle = '👍 ভালো চেষ্টা করেছেন!';
+                feedbackDesc = 'আপনার পারফরম্যান্স মোটামুটি ভালো, তবে আরও একটু ইম্প্রুভমেন্ট প্রয়োজন। যে বিষয়গুলোতে ভুল হয়েছে সেগুলো ভালোভাবে দেখে নিন।';
+                feedbackStyle = 'bg-blue-50 border-blue-200 text-blue-800';
+                feedbackIcon = 'thumbs-up';
+            } else {
+                feedbackTitle = '⚠️ আরও পড়াশোনা প্রয়োজন!';
+                feedbackDesc = 'আপনাকে আরও সতর্ক হতে হবে এবং পড়াশোনায় জোর দিতে হবে। অনেকগুলো উত্তর ভুল হয়েছে। নিরাশ না হয়ে আবার চেষ্টা করুন।';
+                feedbackStyle = 'bg-orange-50 border-orange-200 text-orange-800';
+                feedbackIcon = 'alert-triangle';
+            }
+
+            const feedbackHtml = `
+                <div class="mb-8 p-5 sm:p-6 rounded-2xl border-2 ${feedbackStyle} shadow-sm text-left flex flex-col sm:flex-row items-start sm:items-center">
+                    <div class="mr-0 sm:mr-5 mb-3 sm:mb-0 bg-white p-3 rounded-full shadow-sm">
+                        <i data-lucide="${feedbackIcon}" class="w-8 h-8 sm:w-10 sm:h-10 opacity-80"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl sm:text-2xl font-extrabold mb-1.5">${feedbackTitle}</h3>
+                        <p class="font-medium opacity-90 text-sm sm:text-base leading-relaxed mb-3">${feedbackDesc}</p>
+                        <div class="inline-flex flex-wrap gap-2 items-center bg-white/60 px-3 py-1.5 rounded-lg text-sm font-bold border border-black/5">
+                            <span class="text-gray-700">মোট প্রশ্ন: ${totalQuestions} টি</span>
+                            <span class="text-black/20">|</span>
+                            <span class="text-green-600">সঠিক: ${correct} টি</span>
+                            <span class="text-black/20">|</span>
+                            <span class="text-red-600">ভুল: ${incorrect} টি</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            let reviewHtml = '';
+            questions.forEach((q, qIndex) => {
+                const userAnswerIdx = userAnswers[qIndex];
+                const isUnanswered = userAnswerIdx === undefined;
+                const isCorrect = userAnswerIdx === q.correctAnswerIndex;
+
+                let borderLeftColorClass = isUnanswered ? 'bg-theme-muted' : isCorrect ? 'bg-green-500' : 'bg-red-500';
+
+                let optsHtml = '';
+                q.options.forEach((opt, optIndex) => {
+                    let itemClass = "p-3.5 rounded-lg border flex justify-between items-center transition-colors ";
+                    let iconHtml = '';
+
+                    if (optIndex === q.correctAnswerIndex) {
+                        itemClass += "bg-green-50 border-green-200 font-bold text-green-800";
+                        iconHtml = '<i data-lucide="check-circle-2" class="w-5 h-5 text-green-600 shrink-0"></i>';
+                    } else if (optIndex === userAnswerIdx && !isCorrect) {
+                        itemClass += "bg-red-50 border-red-200 text-red-800";
+                        iconHtml = '<i data-lucide="x-circle" class="w-5 h-5 text-red-500 shrink-0"></i>';
+                    } else {
+                        itemClass += "border-theme-border bg-theme-bg text-theme-text opacity-70";
+                    }
+
+                    optsHtml += `<div class="${itemClass}"><span>${opt}</span>${iconHtml}</div>`;
+                });
+
+                let unansweredWarning = isUnanswered ? `
+                    <p class="mt-4 text-sm text-amber-600 font-semibold flex items-center bg-amber-50 p-3 rounded-lg border border-amber-100 ml-2">
+                        <span class="text-xl mr-2">⚠️</span> আপনি এই প্রশ্নের উত্তর দেননি।
+                    </p>
+                ` : '';
+
+                reviewHtml += `
+                    <div class="bg-theme-card rounded-xl shadow-sm border border-theme-border p-6 relative overflow-hidden transition-all">
+                        <div class="absolute left-0 top-0 bottom-0 w-1.5 ${borderLeftColorClass}"></div>
+                        <h3 class="text-lg font-bold text-theme-text mb-5 pl-2">
+                            <span class="text-theme-muted mr-2">${qIndex + 1}.</span> ${q.question}
+                        </h3>
+                        <div class="space-y-2.5 pl-2">${optsHtml}</div>
+                        ${unansweredWarning}
+                    </div>
+                `;
+            });
+
+            const html = `
+                <div class="max-w-4xl mx-auto p-4 sm:p-6 mt-4">
+                    
+                    ${feedbackHtml} <!-- Feedback section injected here -->
+
+                    <div class="bg-theme-card rounded-3xl shadow-xl p-6 sm:p-8 mb-8 text-center relative overflow-hidden border border-theme-border">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-theme-primary to-theme-primary-hover"></div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-theme-text mb-2 mt-2">ফলাফল কার্ড</h1>
+                        <p class="text-theme-muted mb-6 font-medium">আপনার মক টেস্টের স্কোর ও হিসাব</p>
+                        
+                        <div class="flex flex-wrap justify-center gap-4 mb-8">
+                            <div class="bg-green-50 rounded-2xl p-4 sm:p-6 min-w-[120px] sm:min-w-[150px] border border-green-100 shadow-sm">
+                                <div class="text-green-600 text-xs sm:text-sm font-bold uppercase tracking-wider mb-2 flex items-center justify-center">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 mr-1"></i> সঠিক (+১)
+                                </div>
+                                <div class="text-3xl sm:text-4xl font-black text-green-700">${correct}</div>
+                            </div>
+                            <div class="bg-red-50 rounded-2xl p-4 sm:p-6 min-w-[120px] sm:min-w-[150px] border border-red-100 shadow-sm">
+                                <div class="text-red-600 text-xs sm:text-sm font-bold uppercase tracking-wider mb-2 flex items-center justify-center">
+                                    <i data-lucide="x-circle" class="w-4 h-4 mr-1"></i> ভুল (-১)
+                                </div>
+                                <div class="text-3xl sm:text-4xl font-black text-red-700">${incorrect}</div>
+                            </div>
+                            <div class="bg-theme-bg rounded-2xl p-4 sm:p-6 min-w-[120px] sm:min-w-[150px] border border-theme-border shadow-sm">
+                                <div class="text-theme-muted text-xs sm:text-sm font-bold uppercase tracking-wider mb-2">উত্তর দেওয়া হয়নি</div>
+                                <div class="text-3xl sm:text-4xl font-black text-theme-text">${unanswered}</div>
+                            </div>
+                        </div>
+
+                        <div class="inline-block bg-theme-primary text-white rounded-2xl px-10 py-5 sm:px-12 sm:py-6 shadow-xl transform transition hover:scale-105">
+                            <div class="text-theme-primary-light text-xs sm:text-sm font-bold uppercase tracking-widest mb-1 opacity-90">সর্বমোট প্রাপ্ত নম্বর</div>
+                            <div class="text-5xl sm:text-6xl font-black">${totalScore}</div>
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl font-bold text-theme-text mb-6 px-2 flex items-center">
+                        <div class="w-2 h-6 sm:h-8 bg-theme-primary rounded-full mr-3"></div>
+                        উত্তরপত্র পর্যালোচনা:
+                    </h2>
+                    
+                    <div class="space-y-4 sm:space-y-6">
+                        ${reviewHtml}
+                    </div>
+
+                    <div class="mt-10 mb-10 text-center">
+                        <button onclick="resetApp()" class="px-6 sm:px-8 py-3.5 sm:py-4 bg-theme-primary hover:bg-theme-primary-hover text-white rounded-xl flex items-center justify-center mx-auto font-bold shadow-xl transition-all text-sm sm:text-base">
+                            <i data-lucide="refresh-ccw" class="w-5 h-5 mr-2 sm:mr-3"></i> নতুন টেস্ট শুরু করুন
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('result-section').innerHTML = html;
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Reset App
+        function resetApp() {
+            questions = [];
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            
+            if (PRELOADED_QUESTIONS_TEXT && PRELOADED_QUESTIONS_TEXT.trim() !== "") {
+                document.getElementById('questions-input').value = PRELOADED_QUESTIONS_TEXT;
+                handleParseQuestions(true); 
+            } else {
+                document.getElementById('questions-input').value = '';
+                setAppState('input');
+            }
+        }
+    </script>
+</body>
+</html>
+
+
